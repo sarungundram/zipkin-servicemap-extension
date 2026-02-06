@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Zipkin Service Map",
+  "version": "1.0.0",
+  "description": "Visualize Zipkin traces as an AWS X-Ray style service map",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://localhost:*/*",
+    "*://127.0.0.1:*/*",
+    "*://*/*zipkin*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://localhost:*/*zipkin*",
+        "*://127.0.0.1:*/*zipkin*",
+        "*://*/*zipkin*"
+      ],
+      "js": ["js/content.js"],
+      "css": ["css/servicemap.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["js/cytoscape.min.js", "js/servicemap.js", "css/servicemap.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

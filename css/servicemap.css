@@ -1,0 +1,265 @@
+/* Zipkin Service Map Styles */
+
+#zipkin-servicemap-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.zsm-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.zsm-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 1400px;
+  height: 85%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.zsm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+}
+
+.zsm-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.zsm-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.zsm-controls button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.zsm-controls button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#zsm-close {
+  background: rgba(244, 67, 54, 0.6);
+}
+
+#zsm-close:hover {
+  background: rgba(244, 67, 54, 0.8);
+}
+
+.zsm-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+#zsm-graph {
+  flex: 1;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  background-image: 
+    radial-gradient(circle, #ddd 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.zsm-details {
+  width: 280px;
+  padding: 20px;
+  background: #fafafa;
+  border-left: 1px solid #e0e0e0;
+  overflow-y: auto;
+}
+
+.zsm-details h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #1a237e;
+}
+
+.zsm-hint {
+  color: #888;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.zsm-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.zsm-detail-row span:first-child {
+  color: #666;
+}
+
+.zsm-detail-row span:last-child {
+  font-weight: 600;
+  color: #333;
+}
+
+.zsm-error-text {
+  color: #c62828 !important;
+}
+
+.zsm-status-healthy {
+  color: #2e7d32 !important;
+}
+
+.zsm-status-warning {
+  color: #ef6c00 !important;
+}
+
+.zsm-status-error {
+  color: #c62828 !important;
+}
+
+.zsm-root-badge {
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.zsm-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #666;
+}
+
+.zsm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zsm-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.zsm-dot.zsm-healthy {
+  background: #4fc3f7;
+  border: 2px solid #0288d1;
+}
+
+.zsm-dot.zsm-warning {
+  background: #ffb74d;
+  border: 2px solid #f57c00;
+}
+
+.zsm-dot.zsm-error {
+  background: #ef5350;
+  border: 2px solid #c62828;
+}
+
+.zsm-line {
+  width: 24px;
+  height: 2px;
+  background: #90a4ae;
+  position: relative;
+}
+
+.zsm-line::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left: 6px solid #90a4ae;
+}
+
+/* Inline button for Zipkin UI */
+.zsm-inline-button {
+  padding: 8px 16px;
+  margin-left: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.zsm-inline-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .zsm-container {
+    width: 95%;
+    height: 90%;
+  }
+  
+  .zsm-details {
+    width: 220px;
+    padding: 16px;
+  }
+  
+  .zsm-legend {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .zsm-body {
+    flex-direction: column;
+  }
+  
+  .zsm-details {
+    width: 100%;
+    height: 150px;
+    border-left: none;
+    border-top: 1px solid #e0e0e0;
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    function generateIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Draw nodes
+      ctx.fillStyle = '#fff';
+      const nodeSize = size * 0.12;
+      const positions = [
+        [0.3, 0.25], [0.7, 0.25], [0.5, 0.5], [0.3, 0.75], [0.7, 0.75]
+      ];
+      
+      // Draw edges first
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+      ctx.lineWidth = size * 0.02;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.3, size * 0.25);
+      ctx.lineTo(size * 0.5, size * 0.5);
+      ctx.lineTo(size * 0.7, size * 0.25);
+      ctx.moveTo(size * 0.5, size * 0.5);
+      ctx.lineTo(size * 0.3, size * 0.75);
+      ctx.moveTo(size * 0.5, size * 0.5);
+      ctx.lineTo(size * 0.7, size * 0.75);
+      ctx.stroke();
+      
+      // Draw nodes
+      positions.forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(size * x, size * y, nodeSize, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      
+      return canvas.toDataURL('image/png');
+    }
+    
+    window.onload = function() {
+      [16, 48, 128].forEach(size => {
+        const img = document.createElement('img');
+        img.src = generateIcon(size);
+        img.style.margin = '10px';
+        document.body.appendChild(img);
+        
+        const link = document.createElement('a');
+        link.href = img.src;
+        link.download = `icon${size}.png`;
+        link.textContent = ` Download ${size}x${size} `;
+        document.body.appendChild(link);
+        document.body.appendChild(document.createElement('br'));
+      });
+    };
+  </script>
+</head>
+<body>
+  <h1>Icon Generator - Right-click to save each icon</h1>
+</body>
+</html>
